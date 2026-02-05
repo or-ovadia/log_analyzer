@@ -1,9 +1,9 @@
+import csv
+
+logs_file = 'network_traffic.log'
+
 def reader(filename):
-    logs = []
-    with open(filename, 'r', newline="\n") as file:
-        for row in file:
-            if row.endswith("\n"):
-                logs.append([row[:-2]])
-            else:
-                logs.append([row])
+    with open(filename, 'r') as file:
+        txt = csv.reader(file)
+        logs = [row for row in txt]
     return logs
