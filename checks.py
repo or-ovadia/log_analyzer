@@ -13,4 +13,4 @@ def filter_by_size(logs_list):
     return [log for log in logs_list if int(log[-1]) > 5000]
 
 def traffic_labeling(logs_list):
-    return [log + ['large'] if int(log[-1]) > 5000 else log + ['normal'] for log in logs_list]
+    return [(log ,'large') if int(log[-1]) > 5000 else (log,'normal') for log in logs_list]
