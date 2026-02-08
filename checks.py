@@ -11,3 +11,6 @@ def sensitive_port(logs_list):
 def filter_by_size(logs_list):
     ## last part (index 5) in every log is the packet size
     return [log for log in logs_list if int(log[-1]) > 5000]
+
+def traffic_labeling(logs_list):
+    return [log + ['large'] if int(log[-1]) > 5000 else log + ['normal'] for log in logs_list]
