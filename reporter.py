@@ -18,7 +18,10 @@ def all_checks(logs_list):
     chek = lambda log: [k for k, func in func_dict.items() if not func(log)]
     return {log[1]: chek(log) for log in logs_list}
 
+def filter_by_2_suspects(logs_dict):
+    return {k: v for k, v in logs_dict.items() if len(v) > 1}
+
 if __name__ == "__main__":
     from reader import reader
     l = reader('network_traffic.log')
-    print(*all_checks(l).items(), sep="\n")
+    print(*filter_by_2_suspects(all_checks(l)).items(), sep="\n")
